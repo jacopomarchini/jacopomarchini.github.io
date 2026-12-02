@@ -108,7 +108,9 @@ h1{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(40px,min(5.
 .logline{margin:clamp(18px,1.8vw,34px) 0 0;max-width:min(760px,46vw);font-family:var(--title);font-weight:300;font-size:clamp(17px,1.3vw,26px);line-height:1.5;color:rgba(255,255,255,.68)}
 .alt.cast{font-size:clamp(11px,.75vw,14px);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:12px}
 .laurels{display:flex;gap:clamp(24px,2vw,40px);align-items:center;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,66px)}
-.laurels img,.laurels svg{height:clamp(64px,min(6.6vw,12vh),136px);width:auto;display:block}
+.laurels{--lh:clamp(50px,min(5vw,9vh),84px)}  /* altezza degli allori */
+.laurels img{height:auto;max-height:var(--lh);width:auto;max-width:calc(var(--lh) * 1.9);display:block}
+.laurels svg{height:var(--lh);width:calc(var(--lh) * 1.75);display:block}
 .ctas{display:flex;gap:clamp(28px,3vw,56px);flex-wrap:wrap}
 .cta{display:inline-flex;align-items:center;gap:18px;min-height:44px;margin-top:clamp(28px,3.4vw,66px);font-size:clamp(12px,.85vw,16px);letter-spacing:.16em}
 .cta svg{color:var(--tone,var(--ink));transition:color .8s}
@@ -266,8 +268,7 @@ html.cc-on .cc-dot,html.cc-on .cc-ring{opacity:1}
   .logline{max-width:none}
   .counter .sl{margin:0;transform:rotate(-60deg)}
   .logline{font-size:18px;margin-top:16px}
-  .laurels{gap:10px 8px;margin-top:20px;flex-wrap:wrap}
-  .laurels img,.laurels svg{height:54px}
+  .laurels{gap:10px 8px;margin-top:20px;flex-wrap:wrap;--lh:44px}
   .counter{top:auto;bottom:38px;left:var(--g);right:var(--g);transform:none;flex-direction:row}
   .counter .bar{flex:1;height:1px;width:auto}
   .navbtns,.fine{display:none}
