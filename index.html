@@ -109,8 +109,8 @@ h1{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(40px,min(5.
 .alt.cast{font-size:clamp(11px,.75vw,14px);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:12px}
 .laurels{display:flex;gap:clamp(24px,2vw,40px);align-items:center;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,66px)}
 .laurels{--lh:clamp(50px,min(5vw,9vh),84px)}  /* altezza degli allori */
-.laurels img{height:auto;max-height:var(--lh);width:auto;max-width:calc(var(--lh) * 1.9);display:block}
-.laurels svg{height:var(--lh);width:calc(var(--lh) * 1.75);display:block}
+.laurels img{height:auto;max-height:calc(var(--lh) * var(--k,1));width:auto;max-width:calc(var(--lh) * 1.9);display:block}
+.laurels svg{height:calc(var(--lh) * 1.2);width:calc(var(--lh) * 1.68);display:block}
 .ctas{display:flex;gap:clamp(28px,3vw,56px);flex-wrap:wrap}
 .cta{display:inline-flex;align-items:center;gap:18px;min-height:44px;margin-top:clamp(28px,3.4vw,66px);font-size:clamp(12px,.85vw,16px);letter-spacing:.16em}
 .cta svg{color:var(--tone,var(--ink));transition:color .8s}
@@ -417,7 +417,7 @@ const SHOWREEL   = { clip:'', vimeo:'1169694669', youtube:'', start:0, f:16/9, p
    Il titolo piccolo sotto è sempre quello nell'altra lingua, se diverso.
    bg = video di sfondo muto in loop. Se ci sono sia YouTube sia Vimeo, online usa YouTube
    e aprendo il file dal computer usa Vimeo. trailer = video che si apre nel player.
-   laurels: in src metti il PNG bianco del festival, es. 'laurels/worldfest.png'.
+   laurels: in src metti il PNG bianco del festival, es. 'laurels/worldfest.png'. size:1.3 lo ingrandisce se sembra piccolo.
             Vuoto = alloro disegnato.
    hide:true nasconde il film dal sito senza cancellarlo.
    tone = l'unico colore del film, preso dal suo mondo. Compare solo nel contatore e nella freccia.
@@ -443,7 +443,7 @@ const FILMS_ALL = [
     credit:{ en:'Written and directed by Jacopo Marchini', it:'Scritto e diretto da Jacopo Marchini' },
     logline:{ en:'Three thieves on the run target an old man who seems defenceless, and run into a horror that does not belong to this world.',
               it:'Tre ladri in fuga prendono di mira un vecchio che sembra indifeso e si trovano davanti a un orrore che non appartiene a questo mondo.' },
-    laurels:[ { src:'', name:'Grimmfest', award:'Official Selection' }, { src:'laurels/fantafestival.png', name:'Fantafestival', award:'In competition' } ],  /* per togliere il Fantafestival cancella la seconda voce */
+    laurels:[ { src:'', name:'Grimmfest', award:'Official Selection' }, { src:'laurels/fantafestival.png', name:'Fantafestival', award:'In competition', size:1.35 } ],  /* per togliere il Fantafestival cancella la seconda voce */
     bg:{ clip:'', vimeo:'1172085817', start:40, f:4096/1716, p:4096/1716 }, trailer:{ vimeo:'1172085817' },
     poster:'https://i.vimeocdn.com/video/2131813317-192dbc0ef77f25f95702651feba03fee25bb461f321e056b31987725ee44aa14-d_1280?region=us' },
 
@@ -628,7 +628,7 @@ function laurelSVG(name, award){
   }
   const w = name.split(' '), h = Math.ceil(w.length / 2);
   const l1 = w.length > 1 ? w.slice(0, h).join(' ') : name, l2 = w.length > 1 ? w.slice(h).join(' ') : '';
-  return `<svg viewBox="0 0 140 80" role="img" aria-label="${esc(name)}, ${esc(award)}" fill="#fff">${one}<g transform="translate(140,0) scale(-1,1)">${one}</g>
+  return `<svg viewBox="14 0 112 80" role="img" aria-label="${esc(name)}, ${esc(award)}" fill="#fff">${one}<g transform="translate(140,0) scale(-1,1)">${one}</g>
     <text x="70" y="${l2 ? 30 : 34}" text-anchor="middle" font-family="Inter Tight,Helvetica,sans-serif" font-size="5" font-weight="700" letter-spacing="1" opacity=".75">${esc(award.toUpperCase())}</text>
     <text x="70" y="${l2 ? 42 : 47}" text-anchor="middle" font-family="Inter Tight,Helvetica,sans-serif" font-size="10" font-weight="700">${esc(l1)}</text>
     ${l2 ? `<text x="70" y="53" text-anchor="middle" font-family="Inter Tight,Helvetica,sans-serif" font-size="10" font-weight="700">${esc(l2)}</text>` : ''}</svg>`;
@@ -656,7 +656,7 @@ function renderSlides(){
         ${f.cast ? `<div class="alt cast"><span class="mask"><span>${esc(f.cast[lang])}</span></span></div>` : ''}
         ${SHOW.logline ? `<p class="logline ll">${esc(f.logline[lang])}</p>` : ''}
         <div class="tail">
-          ${f.laurels.length ? `<div class="laurels">${f.laurels.map(l => l.src ? `<img src="${l.src}" alt="${esc(l.name)}, ${esc(l.award)}">` : laurelSVG(l.name, l.award)).join('')}</div>` : ''}
+          ${f.laurels.length ? `<div class="laurels">${f.laurels.map(l => l.src ? `<img src="${l.src}"${l.size ? ` style="--k:${l.size}"` : ''} alt="${esc(l.name)}, ${esc(l.award)}">` : laurelSVG(l.name, l.award)).join('')}</div>` : ''}
           <div class="ctas">${f.trailer ? `<button class="cta label" data-play="${i}" data-kind="trailer"><span>${esc(T[lang].cta)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}${f.film ? `<button class="cta label" data-play="${i}" data-kind="film"><span>${esc(T[lang].ctaFilm)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}</div>
         </div>
       </div>
