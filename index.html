@@ -393,7 +393,7 @@ html.cc-on .cc-dot,html.cc-on .cc-ring{opacity:1}
 /* Mostrare, non spiegare. Il sito lascia parlare le immagini.
    logline  true = mostra la logline sotto il titolo nello slider
    press    true = mostra l'elenco della stampa sotto la bio          */
-const SHOW = { logline:true, press:false };
+const SHOW = { logline:true, press:true };  /* press:false nasconde la Stampa nella Bio */
 
 const LEGAL = { year: 2026, piva: '18452061007' };
 
@@ -441,7 +441,7 @@ const FILMS_ALL = [
     credit:{ en:'Written and directed by Jacopo Marchini', it:'Scritto e diretto da Jacopo Marchini' },
     logline:{ en:'Three thieves on the run target an old man who seems defenceless, and run into a horror that does not belong to this world.',
               it:'Tre ladri in fuga prendono di mira un vecchio che sembra indifeso e si trovano davanti a un orrore che non appartiene a questo mondo.' },
-    laurels:[ { src:'', name:'Grimmfest', award:'Official Selection' } ],
+    laurels:[ { src:'', name:'Grimmfest', award:'Official Selection' }, { src:'laurels/fantafestival.png', name:'Fantafestival', award:'In competition' } ],  /* per togliere il Fantafestival cancella la seconda voce */
     bg:{ clip:'', vimeo:'1172085817', start:40, f:4096/1716, p:4096/1716 }, trailer:{ vimeo:'1172085817' },
     poster:'https://i.vimeocdn.com/video/2131813317-192dbc0ef77f25f95702651feba03fee25bb461f321e056b31987725ee44aa14-d_1280?region=us' },
 
@@ -542,6 +542,7 @@ const T = {
 
 /* STAMPA, nella pagina Bio. url vuoto = solo testo, senza link */
 const PRESS = [
+  { name:'AIC', url:'https://www.aiccine.com/news/46-fantafestival-jacopo-marchini-aic-firma-in-veste-di-regista-il-vecchio-terribile-con-franco-nero/' }, /* 1 dic 2026, per toglierlo cancella questa riga */
   { name:'Il Messaggero', url:'https://www.ilmessaggero.it/roma/eventi/una_notte_di_mistero_oltre_la_paura-9377573.html' },
   { name:'La Nazione', url:'https://www.lanazione.it/la-spezia/cronaca/il-vecchio-terribile-di-marchini-ab705593' },
   { name:'Sky TG24', url:'' },
@@ -797,15 +798,15 @@ const CVDATA = {
   /* dettagli dei corti, per id */
   films:{
     'vecchio-terribile':{ year:'2026', min:20, genre:{ en:'Mystery', it:'Mystery' },
-      notes:{ en:['World premiere, Grimmfest 2026, in competition for the Méliès d’Argent','Starring Franco Nero. Based on H.P. Lovecraft'],
-              it:['Prima mondiale al Grimmfest 2026, in concorso per il Méliès d’Argent','Con Franco Nero. Dal racconto di H.P. Lovecraft'] }, screener:true },
+      notes:{ en:['World premiere, Grimmfest 2026, in competition for the Méliès d’Argent','In competition, Fantacorti, 46th Fantafestival','Starring Franco Nero. Based on H.P. Lovecraft'],
+              it:['Prima mondiale al Grimmfest 2026, in concorso per il Méliès d’Argent','In concorso, Fantacorti, 46° Fantafestival','Con Franco Nero. Dal racconto di H.P. Lovecraft'] }, screener:true },
     'nostri-giorni':{ year:'2025', min:37, genre:{ en:'Drama, thriller', it:'Dramma, thriller' },
       notes:{ en:['Remi Award, WorldFest Houston','Best Director, Venice Shorts LA','Best Thriller, Cannes Film Awards','Semifinalist, Rhode Island IFF (Oscar and BAFTA qualifying)'],
               it:['Remi Award, WorldFest Houston','Miglior regia, Venice Shorts LA','Miglior thriller, Cannes Film Awards','Semifinalista, Rhode Island IFF (qualificante Oscar e BAFTA)'] }, screener:true },
     'eterna':{ year:'2019', min:10, genre:{ en:'Post apocalyptic thriller', it:'Thriller post apocalittico' }, notes:{ en:[], it:[] } },
     'into-the-cloud':{ year:'2018', min:10, genre:{ en:'Sci fi drama', it:'Dramma sci fi' }, notes:{ en:[], it:[] } }
   },
-  press:['Cinecittà News','La Nazione','Taxi Drivers','Il Messaggero'],
+  press:['AIC','Cinecittà News','La Nazione','Taxi Drivers','Il Messaggero'],  /* per togliere AIC cancella 'AIC', */
   kit:{ en:'Own camera package. RED Gemini 5K, Sigma Cine Primes, Teradek wireless video, professional monitoring.',
         it:'Kit di ripresa proprio. RED Gemini 5K, ottiche Sigma Cine Primes, trasmissione video Teradek, monitoraggio professionale.' },
   bio:{ director:{ en:'Director based in Rome. His short films Our Days and The Terrible Old Man, starring Franco Nero, have been awarded and selected at international festivals. He comes from cinematography, with three feature films and credits for BBC, Amazon Prime Video, Sony Music, Universal Music and Warner Music. Cofounder of Movi Production, member of AIC.',
@@ -924,7 +925,7 @@ function splitWords(root){
 function renderBio(){
   const filmo = [...FILMS].sort((a, b) => b.seq - a.seq).map(f => `<b>${esc(f.title[lang])}</b>`).join(' <span class="dim">·</span> ');
   const el = $('#bio');
-  const press = PRESS.map(p => p.url ? `<a href="${p.url}" target="_blank" rel="noopener"><b>${esc(p.name)}</b></a>` : `<b>${esc(p.name)}</b>`).join(' <span class="dim">·</span> ');
+  const press = PRESS.filter(p => CVDATA.press.includes(p.name)).sort((x, y) => CVDATA.press.indexOf(x.name) - CVDATA.press.indexOf(y.name)).map(p => p.url ? `<a href="${p.url}" target="_blank" rel="noopener"><b>${esc(p.name)}</b></a>` : `<b>${esc(p.name)}</b>`).join(' <span class="dim">·</span> ');
   el.innerHTML = `${T[lang].bio1} ${T[lang].bio2}<span class="filmo"><span class="cap">${T[lang].filmo}</span> &nbsp; ${filmo}</span>${SHOW.press && PRESS.length ? `<span class="filmo" style="margin-top:.6em"><span class="cap">${T[lang].press}</span> &nbsp; ${press}</span>` : ''}`;
   splitWords(el);
   if (route === 'about') replay(el);
