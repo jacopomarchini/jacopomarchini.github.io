@@ -31,6 +31,7 @@ function render(){
   document.title = F.title[lang] + ' · Screener';
   if (F.tone) document.documentElement.style.setProperty('--tone', F.tone);
   const credits = F.credits[lang].map(c => `<div>${c}</div>`).join('');
+  const kit = F.presskit && typeof F.presskit === 'object' ? F.presskit[lang] : F.presskit;
   const keyart = F.keyart && typeof F.keyart === 'object' ? F.keyart[lang] : F.keyart;
   const videos = F.videos.filter(v => v.vimeo);
   const subj = encodeURIComponent(u.pwSubj + F.title[lang]);
@@ -66,9 +67,9 @@ function render(){
     <div class="keyart"><img src="${keyart}" alt="${esc(F.title[lang])}" loading="lazy"></div>
     <a class="btn label dl" href="${keyart}" download>${'<span>'+u.posterDl+'</span>'}${DOWN}</a>
   </section>` : ''}
-  ${F.presskit ? `<section>
+  ${kit ? `<section>
     <h2 class="h2 label">${u.kitH}</h2>
-    <a class="btn label" href="${F.presskit}" download><span>${u.kit}</span>${DOWN}</a>
+    <a class="btn label" href="${kit}" download><span>${u.kit}</span>${DOWN}</a>
   </section>` : ''}
   <footer><div class="disc"><p>${u.disc1}</p><p>${u.disc2.replace('{R}', esc(F.rights || 'Jacopo Marchini'))}${rightsLine}</p></div></footer>`;
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));

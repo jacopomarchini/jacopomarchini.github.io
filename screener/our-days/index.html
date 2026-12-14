@@ -26,7 +26,7 @@
    backstage  id Vimeo (solo numeri) o YouTube del backstage. Vuoto = tasto nascosto
    vfx        id Vimeo o YouTube del VFX breakdown. Vuoto = tasto nascosto
    stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
-   presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf'. Vuoto = sezione nascosta
+   presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf', oppure una versione per lingua { it, en }. Vuoto = sezione nascosta
    poster     il fotogramma grande in apertura
    keyart     la locandina orizzontale, mostrata con il tasto per scaricarla. Si può dare una versione per lingua, es. {"it":"locandina-it.jpg","en":"locandina-en.jpg"}. Vuoto = sezione nascosta
    rights     chi detiene i diritti, per il testo legale in fondo */
@@ -81,7 +81,7 @@ window.FILM = {
     "it": "locandina-it.jpg",
     "en": "locandina-en.jpg"
   },
-  "presskit": "I_Nostri_Giorni_Press_Kit.pdf"
+  "presskit": { "it": "I_Nostri_Giorni_Press_Kit.pdf", "en": "Our_Days_Press_Kit.pdf" }
 };
 </script>
 <script src="../screener.js"></script>
