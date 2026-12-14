@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the Cloud · Screener</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#070a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../screener.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Jacopo Marchini</a>
+  <div class="lang"><button data-l="it">IT</button><span aria-hidden="true">/</span><button data-l="en">EN</button></div>
+</header>
+<main id="app"></main>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+/* ===== DATI DI QUESTO FILM, DA MODIFICARE QUI =====
+   videos     i film, con l'id Vimeo
+   password   true mostra la riga "Non hai la password? Scrivimi"
+   backstage  id Vimeo (solo numeri) o YouTube del backstage. Vuoto = tasto nascosto
+   stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
+   presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf'. Vuoto = sezione nascosta
+   poster     la locandina o un fotogramma grande per l'apertura
+   rights     chi detiene i diritti, per il testo legale in fondo */
+window.FILM = {
+  "title": {
+    "it": "Into the Cloud",
+    "en": "Into the Cloud"
+  },
+  "year": 2018,
+  "rights": "",
+  "tone": "#7FA3C4",
+  "poster": "https://i.ytimg.com/vi/go17ieguOdU/maxres3.jpg",
+  "logline": {
+    "it": "In un futuro molto vicino, l’ingegnera che ha inventato un archivio dei ricordi in orbita lo usa per tornare ogni giorno all’istante in cui ha perso la sorella.",
+    "en": "In the near future, the engineer who invented an orbiting archive of memories uses it to go back, every day, to the moment she lost her sister."
+  },
+  "credits": {
+    "it": [
+      "Regia di <b>Jacopo Marchini</b>"
+    ],
+    "en": [
+      "Directed by <b>Jacopo Marchini</b>"
+    ]
+  },
+  "videos": [
+    {
+      "label": {
+        "it": "Guarda il film",
+        "en": "Watch the film"
+      },
+      "vimeo": "1251680942"
+    }
+  ],
+  "password": false,
+  "backstage": "",
+  "stills": [],
+  "presskit": ""
+};
+</script>
+<script src="../screener.js"></script>
+</body>
+</html>

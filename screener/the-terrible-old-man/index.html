@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Vecchio Terribile · Screener</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#070a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../screener.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Jacopo Marchini</a>
+  <div class="lang"><button data-l="it">IT</button><span aria-hidden="true">/</span><button data-l="en">EN</button></div>
+</header>
+<main id="app"></main>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+/* ===== DATI DI QUESTO FILM, DA MODIFICARE QUI =====
+   videos     i film, con l'id Vimeo
+   password   true mostra la riga "Non hai la password? Scrivimi"
+   backstage  id Vimeo (solo numeri) o YouTube del backstage. Vuoto = tasto nascosto
+   stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
+   presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf'. Vuoto = sezione nascosta
+   poster     la locandina o un fotogramma grande per l'apertura
+   rights     chi detiene i diritti, per il testo legale in fondo */
+window.FILM = {
+  "title": {
+    "it": "Il Vecchio Terribile",
+    "en": "The Terrible Old Man"
+  },
+  "year": 2026,
+  "rights": "Movi Production",
+  "tone": "#86D3A4",
+  "poster": "https://i.vimeocdn.com/video/2131813317-192dbc0ef77f25f95702651feba03fee25bb461f321e056b31987725ee44aa14-d_1280?region=us",
+  "logline": {
+    "it": "Tre ladri in fuga prendono di mira un vecchio che sembra indifeso e si trovano davanti a un orrore che non appartiene a questo mondo.",
+    "en": "Three thieves on the run target an old man who seems defenceless, and run into a horror that does not belong to this world."
+  },
+  "credits": {
+    "it": [
+      "Regia di <b>Jacopo Marchini</b>",
+      "Con la straordinaria partecipazione di <b>Franco Nero</b>"
+    ],
+    "en": [
+      "Directed by <b>Jacopo Marchini</b>",
+      "With the extraordinary participation of <b>Franco Nero</b>"
+    ]
+  },
+  "videos": [
+    {
+      "label": {
+        "it": "Film ITA",
+        "en": "Film ITA"
+      },
+      "vimeo": "1170992814"
+    },
+    {
+      "label": {
+        "it": "Film SUB ENG",
+        "en": "Film SUB ENG"
+      },
+      "vimeo": "1171029942"
+    }
+  ],
+  "password": true,
+  "backstage": "",
+  "stills": [],
+  "presskit": ""
+};
+</script>
+<script src="../screener.js"></script>
+</body>
+</html>
