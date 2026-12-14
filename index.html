@@ -157,6 +157,7 @@ h1{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(40px,min(5.
 #p-about .wrap{max-width:none;padding-top:150px;min-height:100vh}
 .pbg.abstract{background:#060908}
 .pbg.abstract canvas{position:absolute;inset:0;width:100%;height:100%}
+.playing .grainfx{display:none} /* niente grana sopra video e fotogrammi */
 .grainfx{position:fixed;inset:-120px;z-index:90;opacity:.07;mix-blend-mode:overlay;pointer-events:none;animation:grainmv .6s steps(6) infinite}
 @keyframes grainmv{0%{transform:translate(0,0)}17%{transform:translate(-40px,22px)}33%{transform:translate(31px,-50px)}50%{transform:translate(-62px,-14px)}67%{transform:translate(18px,47px)}83%{transform:translate(55px,-31px)}100%{transform:translate(0,0)}}
 .pbg.abstract::after{background:radial-gradient(ellipse at 62% 50%,rgba(4,6,5,0) 0%,rgba(4,6,5,.25) 55%,rgba(4,6,5,.85) 100%),linear-gradient(90deg,rgba(4,6,5,.55) 0%,rgba(4,6,5,0) 45%)}
@@ -742,9 +743,9 @@ function openPlayer(v){
   if (LOCAL && v.youtube){ const u = pageUrl(v); if (u) window.open(u, '_blank', 'noopener'); return; }
   const src = playSrc(v);
   $('#frame').innerHTML = src ? `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>` : `<span class="label">${esc(T[lang].soon)}</span>`;
-  $('#player').classList.add('open'); $('#close').focus();
+  $('#player').classList.add('open'); document.body.classList.add('playing'); $('#close').focus();
 }
-function closePlayer(){ const p = $('#player'); if (!p.classList.contains('open')) return; p.classList.remove('open'); $('#frame').innerHTML = ''; gal = null; }
+function closePlayer(){ const p = $('#player'); if (!p.classList.contains('open')) return; p.classList.remove('open'); document.body.classList.remove('playing'); $('#frame').innerHTML = ''; gal = null; }
 /* Galleria di fotogrammi per i lavori senza video */
 let gal = null;
 const galArrow = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -759,7 +760,7 @@ function openGallery(list, i){
   $('#frame').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive:true });
   $('#frame').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) galStep(dx < 0 ? 1 : -1); sx = null; });
   galShow();
-  $('#player').classList.add('open'); $('#close').focus();
+  $('#player').classList.add('open'); document.body.classList.add('playing'); $('#close').focus();
 }
 $('#close').addEventListener('click', closePlayer);
 $('#player').addEventListener('click', e => { if (e.target.id === 'player') closePlayer(); });
