@@ -31,6 +31,7 @@ function render(){
   document.title = F.title[lang] + ' · Screener';
   if (F.tone) document.documentElement.style.setProperty('--tone', F.tone);
   const credits = F.credits[lang].map(c => `<div>${c}</div>`).join('');
+  const keyart = F.keyart && typeof F.keyart === 'object' ? F.keyart[lang] : F.keyart;
   const videos = F.videos.filter(v => v.vimeo);
   const subj = encodeURIComponent(u.pwSubj + F.title[lang]);
   const rightsLine = F.rights ? ` ${esc(F.title[lang])} © ${F.year} ${esc(F.rights)}. ${u.rights}` : '';
@@ -60,10 +61,10 @@ function render(){
     <h2 class="h2 label">${u.stillsH}</h2>
     <div class="gallery">${F.stills.map(s => `<figure><img src="${s}" alt="${esc(F.title[lang])}" loading="lazy"></figure>`).join('')}</div>
   </section>` : ''}
-  ${F.keyart ? `<section>
+  ${keyart ? `<section>
     <h2 class="h2 label">${u.posterH}</h2>
-    <div class="keyart"><img src="${F.keyart}" alt="${esc(F.title[lang])}" loading="lazy"></div>
-    <a class="btn label dl" href="${F.keyart}" download>${'<span>'+u.posterDl+'</span>'}${DOWN}</a>
+    <div class="keyart"><img src="${keyart}" alt="${esc(F.title[lang])}" loading="lazy"></div>
+    <a class="btn label dl" href="${keyart}" download>${'<span>'+u.posterDl+'</span>'}${DOWN}</a>
   </section>` : ''}
   ${F.presskit ? `<section>
     <h2 class="h2 label">${u.kitH}</h2>

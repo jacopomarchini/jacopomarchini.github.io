@@ -27,7 +27,7 @@
    stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
    presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf'. Vuoto = sezione nascosta
    poster     il fotogramma grande in apertura
-   keyart     la locandina orizzontale, mostrata con il tasto per scaricarla. Vuoto = sezione nascosta
+   keyart     la locandina orizzontale, mostrata con il tasto per scaricarla. Si può dare una versione per lingua, es. {"it":"locandina-it.jpg","en":"locandina-en.jpg"}. Vuoto = sezione nascosta
    rights     chi detiene i diritti, per il testo legale in fondo */
 window.FILM = {
   "title": {
@@ -37,7 +37,7 @@ window.FILM = {
   "year": 2024,
   "rights": "Movi Production",
   "tone": "#C4B27A",
-  "poster": "https://i.vimeocdn.com/video/2130342572-56a94f987ddb7e8ac5f77abab31398f2fccea77846c9bee5f1f1b061c458d409-d_1280?region=us",
+  "poster": "still-01.jpg",
   "logline": {
     "it": "Dopo che un’aggressione gli porta via la compagna incinta, un uomo schiacciato dalla colpa può contare solo su un giovane avvocato e sulla sorella tossicodipendente che aveva abbandonato.",
     "en": "After an assault takes his pregnant partner, a man crushed by guilt can only count on a young lawyer and the addicted sister he left behind."
@@ -68,8 +68,17 @@ window.FILM = {
   ],
   "password": true,
   "backstage": "",
-  "stills": [],
-  "keyart": "",
+  "stills": [
+    "still-02.jpg",
+    "still-03.jpg",
+    "still-04.jpg",
+    "still-05.jpg",
+    "still-06.jpg"
+  ],
+  "keyart": {
+    "it": "locandina-it.jpg",
+    "en": "locandina-en.jpg"
+  },
   "presskit": ""
 };
 </script>
