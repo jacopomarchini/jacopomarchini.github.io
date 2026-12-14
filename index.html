@@ -136,6 +136,11 @@ h1{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(40px,min(5.
 .player.open{display:flex}
 .frame{width:min(1200px,92vw);aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
 .frame iframe{width:100%;height:100%;border:0}
+.gal{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.gal img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.gal .gp,.gal .gn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);border:0;color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gal .gp{left:12px}.gal .gn{right:12px}
+.gal .galn{position:absolute;bottom:-34px;left:0;right:0;text-align:center;color:var(--ink-3)}
 .close{position:absolute;top:28px;right:calc(var(--g) - 12px);width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 
 /* PAGES */
@@ -474,7 +479,8 @@ const DOP = [
   { group:{ en:'Feature films', it:'Lungometraggi' }, items:[
     { t:'Continuavano a chiamarlo Trucolo', by:'Andrea Petrini', y:'2025', prod:'Onda Film, Movi Production', still:'stills/trucolo.jpg' },
     { t:'Frammenti', by:'Bianca Marcelli', y:'2025', prod:'Flat Parioli', yt:'H76Cr0oAnCc', still:'https://i.ytimg.com/vi/H76Cr0oAnCc/maxresdefault.jpg' },
-    { t:'O · The First Movie by an Alien', by:'Michele Diomà', y:'2023', prod:'Wild Filmmakers', still:'stills/first-movie-alien.jpg' } ]},
+    { t:'O · The First Movie by an Alien', by:'Michele Diomà', y:'2023', prod:'Wild Filmmakers', still:'stills/first-movie-alien.jpg',
+      gallery:['01','02','03','04','05','06','07','08','09','10','11','12','13','14'].map(n => `stills/first-movie-alien/${n}.jpg`) }  /* gallery: fotogrammi da sfogliare al clic, per i lavori senza video */ ]},
   { group:{ en:'Short films', it:'Cortometraggi' }, items:[
     { t:'Marta vuole giocare', by:'Matteo Quarta', y:'2024', href:'https://www.martavuolegiocare.it/', still:'stills/marta-vuole-giocare.jpg' },
     { t:'Super Giò', by:'Gianni Aureli', y:'2021', href:'https://timvisiontv.tim.it/cinema/super-gio/h/8020280073_92900001/sinossi-casting/', still:'stills/super-gio.jpg' },
@@ -527,7 +533,7 @@ const DIR = [
 const T = {
   en:{ navFilms:'Films', navVideos:'Music videos & commercials', navDop:'Cinematographer', navAbout:'About', navContact:'Contact',
        cta:'Watch trailer', ctaFilm:'Watch film', ctaScreener:'Watch the film', reel:'Watch showreel', close:'Close', next:'Next film', prev:'Previous film', soon:'Video coming soon',
-       ccWatch:'watch', ccOpen:'open', ccDrag:'drag', ccReel:'reel', ccImdb:'IMDb', ccWrite:'write',
+       ccWatch:'watch', ccOpen:'open', ccGallery:'stills', ccDrag:'drag', ccReel:'reel', ccImdb:'IMDb', ccWrite:'write',
        bio1:'<b>Jacopo Marchini</b> is a director and cinematographer, member of <b>AIC</b>. His short film <b>Our Days</b> won a Gold Remi Award at <b>WorldFest Houston</b>, was a semifinalist at <b>Flickers’ Rhode Island International Film Festival</b> and an official selection at <b>Carmarthen Bay Film Festival</b>. <b>The Terrible Old Man</b>, starring <b>Franco Nero</b>, had its world premiere at <b>Grimmfest</b>, in competition for the <b>Méliès d’Argent</b>, was in competition at the <b>46th Fantafestival</b> and at the <b>Sinister Horror Film Festival</b> in Mexico City.',
        bio2:'As a cinematographer he has shot for <b>BBC</b>, <b>Amazon</b>, <b>Sony</b> and <b>RAI Cinema</b>. He cofounded <a href="https://www.moviproduction.com" target="_blank" rel="noopener"><b>Movi Production</b></a> with producer <b>Martina Borzillo</b>.',
        filmo:'FILMOGRAPHY', selected:'Selected work', also:'Also', press:'PRESS', cv:'Download CV', cvDir:'Director CV', cvDop:'Cinematographer CV', menu:'Menu',
@@ -535,7 +541,7 @@ const T = {
        imdbAll:'Full credits on IMDb', sayHi:'Tell me your story. Start with' },
   it:{ navFilms:'Film', navVideos:'Videoclip e spot', navDop:'Cinematographer', navAbout:'Bio', navContact:'Contatti',
        cta:'Guarda il trailer', ctaFilm:'Guarda il film', ctaScreener:'Guarda il film', reel:'Guarda lo showreel', close:'Chiudi', next:'Film successivo', prev:'Film precedente', soon:'Video in arrivo',
-       ccWatch:'guarda', ccOpen:'apri', ccDrag:'trascina', ccReel:'reel', ccImdb:'IMDb', ccWrite:'scrivi',
+       ccWatch:'guarda', ccOpen:'apri', ccGallery:'foto', ccDrag:'trascina', ccReel:'reel', ccImdb:'IMDb', ccWrite:'scrivi',
        bio1:'<b>Jacopo Marchini</b> è regista e direttore della fotografia, membro <b>AIC</b>. Il suo cortometraggio <b>I Nostri Giorni</b> ha vinto un Gold Remi Award al <b>WorldFest di Houston</b>, è stato semifinalista al <b>Flickers’ Rhode Island International Film Festival</b> e in selezione ufficiale al <b>Carmarthen Bay Film Festival</b>. <b>Il Vecchio Terribile</b>, con <b>Franco Nero</b>, ha avuto la prima mondiale al <b>Grimmfest</b>, in concorso per il <b>Méliès d’Argent</b>, è stato in concorso al <b>46° Fantafestival</b> e al <b>Sinister Horror Film Festival</b> di Città del Messico.',
        bio2:'Come direttore della fotografia ha lavorato per <b>BBC</b>, <b>Amazon</b>, <b>Sony</b> e <b>RAI Cinema</b>. Ha cofondato <a href="https://www.moviproduction.com" target="_blank" rel="noopener"><b>Movi Production</b></a> con la produttrice <b>Martina Borzillo</b>.',
        filmo:'FILMOGRAFIA', selected:'Lavori selezionati', also:'Inoltre', press:'STAMPA', cv:'Scarica il CV', cvDir:'CV Regia', cvDop:'CV Fotografia', menu:'Menu',
@@ -715,6 +721,8 @@ let wheelLock = 0;
 window.addEventListener('wheel', e => { const t = Date.now(); if (t - wheelLock < 800 || Math.abs(e.deltaY) < 8) return; wheelLock = t; navigate(e.deltaY > 0 ? 'next' : 'prev'); }, { passive:true });
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ if (document.body.classList.contains('menu-open')) return setMenu(false); return closePlayer(); }
+  if (gal && e.key === 'ArrowRight') return galStep(1);
+  if (gal && e.key === 'ArrowLeft') return galStep(-1);
   if (['ArrowDown','PageDown'].includes(e.key)) navigate('next');
   if (['ArrowUp','PageUp'].includes(e.key)) navigate('prev');
 });
@@ -736,7 +744,23 @@ function openPlayer(v){
   $('#frame').innerHTML = src ? `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>` : `<span class="label">${esc(T[lang].soon)}</span>`;
   $('#player').classList.add('open'); $('#close').focus();
 }
-function closePlayer(){ const p = $('#player'); if (!p.classList.contains('open')) return; p.classList.remove('open'); $('#frame').innerHTML = ''; }
+function closePlayer(){ const p = $('#player'); if (!p.classList.contains('open')) return; p.classList.remove('open'); $('#frame').innerHTML = ''; gal = null; }
+/* Galleria di fotogrammi per i lavori senza video */
+let gal = null;
+const galArrow = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="${d}"/></svg>`;
+function galShow(){ const img = $('#galImg'); if (!img) return; img.src = gal.list[gal.i]; $('#galN').textContent = `${gal.i + 1} / ${gal.list.length}`; const nx = new Image(); nx.src = gal.list[(gal.i + 1) % gal.list.length]; }
+function galStep(d){ if (!gal) return; gal.i = (gal.i + d + gal.list.length) % gal.list.length; galShow(); }
+function openGallery(list, i){
+  gal = { list, i: i || 0 };
+  $('#frame').innerHTML = `<div class="gal"><img id="galImg" alt=""><button class="gp" id="galPrev" aria-label="Prev">${galArrow('M15 5l-7 7 7 7')}</button><button class="gn" id="galNext" aria-label="Next">${galArrow('M9 5l7 7-7 7')}</button><span class="galn label" id="galN"></span></div>`;
+  $('#galPrev').addEventListener('click', e => { e.stopPropagation(); galStep(-1); });
+  $('#galNext').addEventListener('click', e => { e.stopPropagation(); galStep(1); });
+  let sx = null;
+  $('#frame').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive:true });
+  $('#frame').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) galStep(dx < 0 ? 1 : -1); sx = null; });
+  galShow();
+  $('#player').classList.add('open'); $('#close').focus();
+}
 $('#close').addEventListener('click', closePlayer);
 $('#player').addEventListener('click', e => { if (e.target.id === 'player') closePlayer(); });
 $('#slides').addEventListener('click', e => {
@@ -753,9 +777,11 @@ $('#reel').addEventListener('click', () => openPlayer(SHOWREEL));
 $('#p-about').addEventListener('click', e => { if (!e.target.closest('a,button') && matchMedia('(pointer:fine)').matches) openPlayer(SHOWREEL); });
 
 /* Cinematographer list */
+const GALS = [];
 function renderDop(){
+  GALS.length = 0;
   const arr = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-  const act = it => it.v ? `data-cursor="watch" data-v="${it.v}"` : it.yt ? `data-cursor="watch" data-yt="${it.yt}"` : it.imdb ? `data-cursor="imdb" data-href="${it.imdb}"` : it.href ? `data-cursor="watch" data-href="${it.href}"` : '';
+  const act = it => it.gallery ? `data-cursor="gallery" data-gal="${GALS.push(it.gallery) - 1}"` : it.v ? `data-cursor="watch" data-v="${it.v}"` : it.yt ? `data-cursor="watch" data-yt="${it.yt}"` : it.imdb ? `data-cursor="imdb" data-href="${it.imdb}"` : it.href ? `data-cursor="watch" data-href="${it.href}"` : '';
   const row = it => `<div class="row" ${act(it)} ${it.still ? `data-still="${it.still}" data-sz="${it.sz || 1}"` : ''}><span class="tt">${esc(it.t)}</span><span class="by">${esc(it.by)}</span>${it.imdb ? `<a class="lk" href="${it.imdb}" target="_blank" rel="noopener" aria-label="${esc(it.t)}, IMDb">${arr}</a>` : '<span></span>'}</div>`;
   const tile = it => {
     const tag = it.v || it.yt ? 'button' : 'div';
@@ -787,6 +813,7 @@ function preloadStills(){ if (stillsLoaded) return; stillsLoaded = true; [...DOP
 
 ['#dopList','#dirList'].forEach(id => $(id).addEventListener('click', e => {
   if (e.target.closest('a')) return;
+  const gl = e.target.closest('[data-gal]'); if (gl) return openGallery(GALS[+gl.dataset.gal], 0);
   const v = e.target.closest('[data-v]'); if (v) return openPlayer({ vimeo: v.dataset.v });
   const y = e.target.closest('[data-yt]'); if (y) return openPlayer({ youtube: y.dataset.yt });
   const r = e.target.closest('[data-href]'); if (r) window.open(r.dataset.href, '_blank', 'noopener');
@@ -1215,7 +1242,7 @@ $$('.page').forEach(p => p.addEventListener('scroll', () => { if (p.classList.co
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   document.documentElement.classList.add('cc');
   const dot = $('#ccDot'), ring = $('#ccRing'), label = $('#ccLabel');
-  const keys = { open:'ccOpen', watch:'ccWatch', imdb:'ccImdb', write:'ccWrite', reel:'ccReel' };
+  const keys = { open:'ccOpen', gallery:'ccGallery', watch:'ccWatch', imdb:'ccImdb', write:'ccWrite', reel:'ccReel' };
   let mx = -200, my = -200, rx = -200, ry = -200;
   window.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
