@@ -63,8 +63,8 @@ footer{padding:clamp(56px,8vw,120px) var(--g) 40px}
 .gallery:has(> figure:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
 .gallery:has(> figure:nth-child(5):last-child) figure{grid-column:span 2}
 .gallery:has(> figure:nth-child(5):last-child) figure:nth-child(-n+2){grid-column:span 3}
+/* telefono: un fotogramma per riga, a tutta larghezza */
 @media (max-width:700px){
-  .gallery:has(> figure:nth-child(5):last-child){grid-template-columns:1fr 1fr}
-  .gallery:has(> figure:nth-child(5):last-child) figure{grid-column:span 1}
-  .gallery:has(> figure:nth-child(5):last-child) figure:first-child{grid-column:span 2}
+  .gallery,.gallery:has(> figure:nth-child(5):last-child){grid-template-columns:1fr}
+  .gallery figure,.gallery:has(> figure:nth-child(5):last-child) figure,.gallery:has(> figure:nth-child(5):last-child) figure:nth-child(-n+2){grid-column:auto}
 }
