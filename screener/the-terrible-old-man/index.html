@@ -26,7 +26,8 @@
    backstage  id Vimeo (solo numeri) o YouTube del backstage. Vuoto = tasto nascosto
    stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
    presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf'. Vuoto = sezione nascosta
-   poster     la locandina o un fotogramma grande per l'apertura
+   poster     il fotogramma grande in apertura
+   keyart     la locandina orizzontale, mostrata con il tasto per scaricarla. Vuoto = sezione nascosta
    rights     chi detiene i diritti, per il testo legale in fondo */
 window.FILM = {
   "title": {
@@ -36,7 +37,7 @@ window.FILM = {
   "year": 2026,
   "rights": "Movi Production",
   "tone": "#86D3A4",
-  "poster": "https://i.vimeocdn.com/video/2131813317-192dbc0ef77f25f95702651feba03fee25bb461f321e056b31987725ee44aa14-d_1280?region=us",
+  "poster": "still-01.jpg",
   "logline": {
     "it": "Tre ladri in fuga prendono di mira un vecchio che sembra indifeso e si trovano davanti a un orrore che non appartiene a questo mondo.",
     "en": "Three thieves on the run target an old man who seems defenceless, and run into a horror that does not belong to this world."
@@ -69,8 +70,15 @@ window.FILM = {
   ],
   "password": true,
   "backstage": "",
-  "stills": [],
-  "presskit": ""
+  "stills": [
+    "still-02.jpg",
+    "still-03.jpg",
+    "still-04.jpg",
+    "still-05.jpg",
+    "still-06.jpg"
+  ],
+  "keyart": "locandina.jpg",
+  "presskit": "Il_Vecchio_Terribile_Press_Kit.pdf"
 };
 </script>
 <script src="../screener.js"></script>

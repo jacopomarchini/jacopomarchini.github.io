@@ -7,13 +7,13 @@ const DOWN  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 const UI = {
   it:{ kicker:'Screener riservato', watchH:'Guarda il film', bsH:'Backstage', bs:'Guarda il backstage',
        pw:'Il film è protetto da password.<br>Non ce l’hai? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Scrivimi e te la mando</a>',
-       pwSubj:'Password screener ', stillsH:'Fotogrammi', kitH:'Press kit', kit:'Scarica il press kit',
+       pwSubj:'Password screener ', stillsH:'Fotogrammi', posterH:'Locandina', posterDl:'Scarica la locandina', kitH:'Press kit', kit:'Scarica il press kit',
        disc1:'Questo screener è riservato a selezionatori, stampa e professionisti del settore, ed è destinato esclusivamente alla visione personale.',
        disc2:'Il film non può essere scaricato, registrato, condiviso o proiettato in pubblico senza l’autorizzazione scritta di {R}.',
        rights:'Tutti i diritti riservati.' },
   en:{ kicker:'Private screener', watchH:'Watch the film', bsH:'Behind the scenes', bs:'Watch the behind the scenes',
        pw:'The film is password protected.<br>Don’t have it? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Write to me and I’ll send it</a>',
-       pwSubj:'Screener password ', stillsH:'Stills', kitH:'Press kit', kit:'Download the press kit',
+       pwSubj:'Screener password ', stillsH:'Stills', posterH:'Poster', posterDl:'Download the poster', kitH:'Press kit', kit:'Download the press kit',
        disc1:'This screener is intended for programmers, press and industry professionals, for private viewing only.',
        disc2:'The film may not be downloaded, recorded, shared or screened in public without written permission from {R}.',
        rights:'All rights reserved.' }
@@ -60,6 +60,11 @@ function render(){
     <h2 class="h2 label">${u.stillsH}</h2>
     <div class="gallery">${F.stills.map(s => `<figure><img src="${s}" alt="${esc(F.title[lang])}" loading="lazy"></figure>`).join('')}</div>
   </section>` : ''}
+  ${F.keyart ? `<section>
+    <h2 class="h2 label">${u.posterH}</h2>
+    <div class="keyart"><img src="${F.keyart}" alt="${esc(F.title[lang])}" loading="lazy"></div>
+    <a class="btn label dl" href="${F.keyart}" download>${'<span>'+u.posterDl+'</span>'}${DOWN}</a>
+  </section>` : ''}
   ${F.presskit ? `<section>
     <h2 class="h2 label">${u.kitH}</h2>
     <a class="btn label" href="${F.presskit}" download><span>${u.kit}</span>${DOWN}</a>
@@ -86,7 +91,7 @@ document.addEventListener('click', e => {
   if (l) { lang = l.dataset.l; try { localStorage.setItem('jm-lang', lang); } catch(err){} render(); return; }
   const v = e.target.closest('[data-v]');
   if (v) { play(v); return; }
-  const im = e.target.closest('.gallery img');
+  const im = e.target.closest('.gallery img, .keyart img');
   if (im) { $('#lb img').src = im.src; $('#lb').classList.add('on'); return; }
   if (e.target.closest('#lb')) $('#lb').classList.remove('on');
 });

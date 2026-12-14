@@ -57,3 +57,14 @@ footer{padding:clamp(56px,8vw,120px) var(--g) 40px}
   .gallery{grid-template-columns:1fr 1fr}
   .btn{width:100%;justify-content:space-between}
 }
+.keyart img{width:100%;display:block;cursor:zoom-in}
+.dl{margin-top:clamp(14px,1.4vw,22px)}
+/* 5 fotogrammi: due grandi sopra, tre sotto */
+.gallery:has(> figure:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+.gallery:has(> figure:nth-child(5):last-child) figure{grid-column:span 2}
+.gallery:has(> figure:nth-child(5):last-child) figure:nth-child(-n+2){grid-column:span 3}
+@media (max-width:700px){
+  .gallery:has(> figure:nth-child(5):last-child){grid-template-columns:1fr 1fr}
+  .gallery:has(> figure:nth-child(5):last-child) figure{grid-column:span 1}
+  .gallery:has(> figure:nth-child(5):last-child) figure:first-child{grid-column:span 2}
+}
