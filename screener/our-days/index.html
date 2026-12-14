@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Nostri Giorni · Screener</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#070a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../screener.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">Jacopo Marchini</a>
+  <div class="lang"><button data-l="it">IT</button><span aria-hidden="true">/</span><button data-l="en">EN</button></div>
+</header>
+<main id="app"></main>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+/* ===== DATI DI QUESTO FILM, DA MODIFICARE QUI =====
+   videos     i film, con l'id Vimeo
+   password   true mostra la riga "Non hai la password? Scrivimi"
+   backstage  id Vimeo (solo numeri) o YouTube del backstage. Vuoto = tasto nascosto
+   vfx        id Vimeo o YouTube del VFX breakdown. Vuoto = tasto nascosto
+   stills     i fotogrammi: metti i file in questa cartella e scrivi i nomi, es. ['still-01.jpg','still-02.jpg']. Vuoto = sezione nascosta
+   presskit   il press kit in PDF: metti il file in questa cartella e scrivi il nome, es. 'presskit.pdf', oppure una versione per lingua { it, en }. Vuoto = sezione nascosta
+   poster     il fotogramma grande in apertura
+   keyart     la locandina orizzontale, mostrata con il tasto per scaricarla. Si può dare una versione per lingua, es. {"it":"locandina-it.jpg","en":"locandina-en.jpg"}. Vuoto = sezione nascosta
+   rights     chi detiene i diritti, per il testo legale in fondo */
+window.FILM = {
+  "title": {
+    "it": "I Nostri Giorni",
+    "en": "Our Days"
+  },
+  "year": 2024,
+  "rights": "Movi Production",
+  "tone": "#C4B27A",
+  "poster": "still-01.jpg",
+  "logline": {
+    "it": "Dopo che un’aggressione gli porta via la compagna incinta, un uomo schiacciato dalla colpa può contare solo su un giovane avvocato e sulla sorella tossicodipendente che aveva abbandonato.",
+    "en": "After an assault takes his pregnant partner, a man crushed by guilt can only count on a young lawyer and the addicted sister he left behind."
+  },
+  "credits": {
+    "it": [
+      "Scritto e diretto da <b>Jacopo Marchini</b>"
+    ],
+    "en": [
+      "Written and directed by <b>Jacopo Marchini</b>"
+    ]
+  },
+  "videos": [
+    {
+      "label": {
+        "it": "Film ITA",
+        "en": "Film ITA"
+      },
+      "vimeo": "1196680459"
+    },
+    {
+      "label": {
+        "it": "Film SUB ENG",
+        "en": "Film SUB ENG"
+      },
+      "vimeo": "1034152984"
+    }
+  ],
+  "password": true,
+  "backstage": "",
+  "vfx": "MLD3djBNt5o",
+  "stills": [
+    "still-02.jpg",
+    "still-03.jpg",
+    "still-04.jpg",
+    "still-05.jpg",
+    "still-06.jpg"
+  ],
+  "keyart": {
+    "it": "locandina-it.jpg",
+    "en": "locandina-en.jpg"
+  },
+  "presskit": { "it": "I_Nostri_Giorni_Press_Kit.pdf", "en": "Our_Days_Press_Kit.pdf" }
+};
+</script>
+<script src="../screener.js"></script>
+</body>
+</html>
