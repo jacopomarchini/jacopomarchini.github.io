@@ -10,13 +10,15 @@ const UI = {
        pwSubj:'Password screener ', stillsH:'Fotogrammi', posterH:'Locandina', posterDl:'Scarica la locandina', kitH:'Press kit', kit:'Scarica il press kit',
        disc1:'Questo screener è riservato a selezionatori, stampa e professionisti del settore, ed è destinato esclusivamente alla visione personale.',
        disc2:'Il film non può essere scaricato, registrato, condiviso o proiettato in pubblico senza l’autorizzazione scritta di {R}.',
-       rights:'Tutti i diritti riservati.' },
+       rights:'Tutti i diritti riservati.',
+       kickerPub:'Cortometraggio', disc2Pub:'Il film non può essere scaricato, ripubblicato o proiettato in pubblico senza l’autorizzazione scritta di {R}.' },
   en:{ kicker:'Private screener', watchH:'Watch the film', bsH:'Behind the scenes', bs:'Watch the behind the scenes', vfx:'Watch the VFX breakdown',
        pw:'The film is password protected.<br>Don’t have it? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Write to me and I’ll send it</a>',
        pwSubj:'Screener password ', stillsH:'Stills', posterH:'Poster', posterDl:'Download the poster', kitH:'Press kit', kit:'Download the press kit',
        disc1:'This screener is intended for programmers, press and industry professionals, for private viewing only.',
        disc2:'The film may not be downloaded, recorded, shared or screened in public without written permission from {R}.',
-       rights:'All rights reserved.' }
+       rights:'All rights reserved.',
+       kickerPub:'Short film', disc2Pub:'The film may not be downloaded, reuploaded or screened in public without written permission from {R}.' }
 };
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -28,7 +30,7 @@ function videoBtn(key, label){ return `<button class="btn label" data-v="${key}"
 function render(){
   const u = UI[lang];
   document.documentElement.lang = lang;
-  document.title = F.title[lang] + ' · Screener';
+  document.title = F.title[lang] + (F.password ? ' · Screener' : ' · Jacopo Marchini');
   if (F.tone) document.documentElement.style.setProperty('--tone', F.tone);
   const credits = F.credits[lang].map(c => `<div>${c}</div>`).join('');
   const kit = F.presskit && typeof F.presskit === 'object' ? F.presskit[lang] : F.presskit;
@@ -40,7 +42,7 @@ function render(){
   <div class="hero">
     <img src="${F.poster||''}" alt="">
     <div class="in">
-      <div class="kicker label">${u.kicker}</div>
+      <div class="kicker label">${F.password ? u.kicker : u.kickerPub}</div>
       <h1>${esc(F.title[lang])}</h1>
       ${F.title[other(lang)] !== F.title[lang] ? `<div class="alt">${esc(F.title[other(lang)])}</div>` : ''}
       <p class="logline">${esc(F.logline[lang])}</p>
@@ -71,7 +73,7 @@ function render(){
     <h2 class="h2 label">${u.kitH}</h2>
     <a class="btn label" href="${kit}" download><span>${u.kit}</span>${DOWN}</a>
   </section>` : ''}
-  <footer><div class="disc"><p>${u.disc1}</p><p>${u.disc2.replace('{R}', esc(F.rights || 'Jacopo Marchini'))}${rightsLine}</p></div></footer>`;
+  <footer><div class="disc">${F.password ? `<p>${u.disc1}</p>` : ''}<p>${(F.password ? u.disc2 : u.disc2Pub).replace('{R}', esc(F.rights || 'Jacopo Marchini'))}${rightsLine}</p></div></footer>`;
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
 }
 
