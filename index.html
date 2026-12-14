@@ -525,7 +525,7 @@ const DIR = [
 const T = {
   en:{ navFilms:'Films', navVideos:'Music videos & commercials', navDop:'Cinematographer', navAbout:'About', navContact:'Contact',
        cta:'Watch trailer', ctaFilm:'Watch film', ctaScreener:'Watch the film', reel:'Watch showreel', close:'Close', next:'Next film', prev:'Previous film', soon:'Video coming soon',
-       ccWatch:'watch', ccDrag:'drag', ccReel:'reel', ccImdb:'IMDb', ccWrite:'write',
+       ccWatch:'watch', ccOpen:'open', ccDrag:'drag', ccReel:'reel', ccImdb:'IMDb', ccWrite:'write',
        bio1:'<b>Jacopo Marchini</b> is a director and cinematographer, member of <b>AIC</b>. His short film <b>Our Days</b> won a Gold Remi Award at <b>WorldFest Houston</b>, was a semifinalist at <b>Flickers’ Rhode Island International Film Festival</b> and an official selection at <b>Carmarthen Bay Film Festival</b>. <b>The Terrible Old Man</b>, starring <b>Franco Nero</b>, had its world premiere at <b>Grimmfest</b>, in competition for the <b>Méliès d’Argent</b>, was in competition at the <b>46th Fantafestival</b> and at the <b>Sinister Horror Film Festival</b> in Mexico City.',
        bio2:'As a cinematographer he has shot for <b>BBC</b>, <b>Amazon</b>, <b>Sony</b> and <b>RAI Cinema</b>. He cofounded <a href="https://www.moviproduction.com" target="_blank" rel="noopener"><b>Movi Production</b></a> with producer <b>Martina Borzillo</b>.',
        filmo:'FILMOGRAPHY', selected:'Selected work', also:'Also', press:'PRESS', cv:'Download CV', cvDir:'Director CV', cvDop:'Cinematographer CV', menu:'Menu',
@@ -533,7 +533,7 @@ const T = {
        imdbAll:'Full credits on IMDb', sayHi:'Tell me your story. Start with' },
   it:{ navFilms:'Film', navVideos:'Videoclip e spot', navDop:'Cinematographer', navAbout:'Bio', navContact:'Contatti',
        cta:'Guarda il trailer', ctaFilm:'Guarda il film', ctaScreener:'Guarda il film', reel:'Guarda lo showreel', close:'Chiudi', next:'Film successivo', prev:'Film precedente', soon:'Video in arrivo',
-       ccWatch:'guarda', ccDrag:'trascina', ccReel:'reel', ccImdb:'IMDb', ccWrite:'scrivi',
+       ccWatch:'guarda', ccOpen:'apri', ccDrag:'trascina', ccReel:'reel', ccImdb:'IMDb', ccWrite:'scrivi',
        bio1:'<b>Jacopo Marchini</b> è regista e direttore della fotografia, membro <b>AIC</b>. Il suo cortometraggio <b>I Nostri Giorni</b> ha vinto un Gold Remi Award al <b>WorldFest di Houston</b>, è stato semifinalista al <b>Flickers’ Rhode Island International Film Festival</b> e in selezione ufficiale al <b>Carmarthen Bay Film Festival</b>. <b>Il Vecchio Terribile</b>, con <b>Franco Nero</b>, ha avuto la prima mondiale al <b>Grimmfest</b>, in concorso per il <b>Méliès d’Argent</b>, è stato in concorso al <b>46° Fantafestival</b> e al <b>Sinister Horror Film Festival</b> di Città del Messico.',
        bio2:'Come direttore della fotografia ha lavorato per <b>BBC</b>, <b>Amazon</b>, <b>Sony</b> e <b>RAI Cinema</b>. Ha cofondato <a href="https://www.moviproduction.com" target="_blank" rel="noopener"><b>Movi Production</b></a> con la produttrice <b>Martina Borzillo</b>.',
        filmo:'FILMOGRAFIA', selected:'Lavori selezionati', also:'Inoltre', press:'STAMPA', cv:'Scarica il CV', cvDir:'CV Regia', cvDop:'CV Fotografia', menu:'Menu',
@@ -668,7 +668,7 @@ function renderSlides(){
   rollTo(cur);
   mountBg(slides[cur].querySelector('.fig'), FILMS[cur].bg);
 }
-function rollTo(i){ $('#rollNums').style.transform = `translateY(${-100 * i / FILMS.length}%)`; document.documentElement.style.setProperty('--tone', FILMS[i].tone || 'var(--ink)'); }
+function rollTo(i){ $('#slides').dataset.cursor = FILMS[i].screener ? 'open' : 'watch'; $('#rollNums').style.transform = `translateY(${-100 * i / FILMS.length}%)`; document.documentElement.style.setProperty('--tone', FILMS[i].tone || 'var(--ink)'); }
 
 /* The transition, reproduced from Menghini's animated frames */
 function navigate(dir){
@@ -742,7 +742,10 @@ $('#slides').addEventListener('click', e => {
   const b = e.target.closest('[data-play]');
   if (b) return openPlayer(b.dataset.kind === 'film' ? filmOf(FILMS[+b.dataset.play]) : trailerOf(FILMS[+b.dataset.play]));
   if (dragged){ dragged = false; return; }
-  if (!e.target.closest('a,button') && matchMedia('(pointer:fine)').matches) openPlayer(trailerOf(FILMS[cur]));
+  if (!e.target.closest('a,button') && matchMedia('(pointer:fine)').matches){
+    if (FILMS[cur].screener) return location.assign(`/screener/${FILMS[cur].screener}/`);  /* film con pagina dedicata: il clic apre la pagina */
+    openPlayer(trailerOf(FILMS[cur]));
+  }
 });
 $('#reel').addEventListener('click', () => openPlayer(SHOWREEL));
 $('#p-about').addEventListener('click', e => { if (!e.target.closest('a,button') && matchMedia('(pointer:fine)').matches) openPlayer(SHOWREEL); });
@@ -1210,7 +1213,7 @@ $$('.page').forEach(p => p.addEventListener('scroll', () => { if (p.classList.co
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   document.documentElement.classList.add('cc');
   const dot = $('#ccDot'), ring = $('#ccRing'), label = $('#ccLabel');
-  const keys = { watch:'ccWatch', imdb:'ccImdb', write:'ccWrite', reel:'ccReel' };
+  const keys = { open:'ccOpen', watch:'ccWatch', imdb:'ccImdb', write:'ccWrite', reel:'ccReel' };
   let mx = -200, my = -200, rx = -200, ry = -200;
   window.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
