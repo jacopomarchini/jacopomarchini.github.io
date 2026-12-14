@@ -7,14 +7,14 @@ const DOWN  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 const UI = {
   it:{ kicker:'Screener riservato', watchH:'Guarda il film', bsH:'Backstage', bs:'Guarda il backstage', vfx:'Guarda il VFX breakdown',
        pw:'Il film è protetto da password.<br>Non ce l’hai? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Scrivimi e te la mando</a>',
-       pwSubj:'Password screener ', stillsH:'Fotogrammi', posterH:'Locandina', posterDl:'Scarica la locandina', kitH:'Press kit', kit:'Scarica il press kit',
+       pwSubj:'Password screener ', stillsH:'Fotogrammi', posterH:'Locandina', posterDl:'Scarica la locandina', posterDlH:'Locandina orizzontale', posterDlV:'Locandina verticale', kitH:'Press kit', kit:'Scarica il press kit',
        disc1:'Questo screener è riservato a selezionatori, stampa e professionisti del settore, ed è destinato esclusivamente alla visione personale.',
        disc2:'Il film non può essere scaricato, registrato, condiviso o proiettato in pubblico senza l’autorizzazione scritta di {R}.',
        rights:'Tutti i diritti riservati.',
        kickerPub:'Cortometraggio', disc2Pub:'Il film non può essere scaricato, ripubblicato o proiettato in pubblico senza l’autorizzazione scritta di {R}.' },
   en:{ kicker:'Private screener', watchH:'Watch the film', bsH:'Behind the scenes', bs:'Watch the behind the scenes', vfx:'Watch the VFX breakdown',
        pw:'The film is password protected.<br>Don’t have it? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Write to me and I’ll send it</a>',
-       pwSubj:'Screener password ', stillsH:'Stills', posterH:'Poster', posterDl:'Download the poster', kitH:'Press kit', kit:'Download the press kit',
+       pwSubj:'Screener password ', stillsH:'Stills', posterH:'Poster', posterDl:'Download the poster', posterDlH:'Landscape poster', posterDlV:'Portrait poster', kitH:'Press kit', kit:'Download the press kit',
        disc1:'This screener is intended for programmers, press and industry professionals, for private viewing only.',
        disc2:'The film may not be downloaded, recorded, shared or screened in public without written permission from {R}.',
        rights:'All rights reserved.',
@@ -35,6 +35,7 @@ function render(){
   const credits = F.credits[lang].map(c => `<div>${c}</div>`).join('');
   const kit = F.presskit && typeof F.presskit === 'object' ? F.presskit[lang] : F.presskit;
   const keyart = F.keyart && typeof F.keyart === 'object' ? F.keyart[lang] : F.keyart;
+  const keyartV = F.keyartV && typeof F.keyartV === 'object' ? F.keyartV[lang] : F.keyartV;
   const videos = F.videos.filter(v => v.vimeo);
   const subj = encodeURIComponent(u.pwSubj + F.title[lang]);
   const rightsLine = F.rights ? ` ${esc(F.title[lang])} © ${F.year} ${esc(F.rights)}. ${u.rights}` : '';
@@ -67,7 +68,8 @@ function render(){
   ${keyart ? `<section>
     <h2 class="h2 label">${u.posterH}</h2>
     <div class="keyart"><img src="${keyart}" alt="${esc(F.title[lang])}" loading="lazy"></div>
-    <a class="btn label dl" href="${keyart}" download>${'<span>'+u.posterDl+'</span>'}${DOWN}</a>
+    ${keyartV ? `<div class="dls"><a class="btn label dl" href="${keyart}" download><span>${u.posterDlH}</span>${DOWN}</a><a class="btn label dl" href="${keyartV}" download><span>${u.posterDlV}</span>${DOWN}</a></div>`
+      : `<a class="btn label dl" href="${keyart}" download><span>${u.posterDl}</span>${DOWN}</a>`}
   </section>` : ''}
   ${kit ? `<section>
     <h2 class="h2 label">${u.kitH}</h2>

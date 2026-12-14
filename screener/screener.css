@@ -59,6 +59,7 @@ footer{padding:clamp(56px,8vw,120px) var(--g) 40px}
 }
 .keyart img{width:100%;display:block;cursor:zoom-in}
 .dl{margin-top:clamp(14px,1.4vw,22px)}
+.dls{display:flex;flex-wrap:wrap;gap:12px}
 /* 5 fotogrammi: due grandi sopra, tre sotto */
 .gallery:has(> figure:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
 .gallery:has(> figure:nth-child(5):last-child) figure{grid-column:span 2}
