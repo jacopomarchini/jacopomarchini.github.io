@@ -5,13 +5,13 @@ const F = window.FILM;
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const DOWN  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>';
 const UI = {
-  it:{ kicker:'Screener riservato', watchH:'Guarda il film', bsH:'Backstage', bs:'Guarda il backstage',
+  it:{ kicker:'Screener riservato', watchH:'Guarda il film', bsH:'Backstage', bs:'Guarda il backstage', vfx:'Guarda il VFX breakdown',
        pw:'Il film è protetto da password.<br>Non ce l’hai? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Scrivimi e te la mando</a>',
        pwSubj:'Password screener ', stillsH:'Fotogrammi', posterH:'Locandina', posterDl:'Scarica la locandina', kitH:'Press kit', kit:'Scarica il press kit',
        disc1:'Questo screener è riservato a selezionatori, stampa e professionisti del settore, ed è destinato esclusivamente alla visione personale.',
        disc2:'Il film non può essere scaricato, registrato, condiviso o proiettato in pubblico senza l’autorizzazione scritta di {R}.',
        rights:'Tutti i diritti riservati.' },
-  en:{ kicker:'Private screener', watchH:'Watch the film', bsH:'Behind the scenes', bs:'Watch the behind the scenes',
+  en:{ kicker:'Private screener', watchH:'Watch the film', bsH:'Behind the scenes', bs:'Watch the behind the scenes', vfx:'Watch the VFX breakdown',
        pw:'The film is password protected.<br>Don’t have it? <a class="ask" href="mailto:jacopomarchini@hotmail.it?subject={S}">Write to me and I’ll send it</a>',
        pwSubj:'Screener password ', stillsH:'Stills', posterH:'Poster', posterDl:'Download the poster', kitH:'Press kit', kit:'Download the press kit',
        disc1:'This screener is intended for programmers, press and industry professionals, for private viewing only.',
@@ -52,9 +52,9 @@ function render(){
     <div class="player" id="player"></div>
     ${F.password ? `<p class="note">${u.pw.replace('{S}', subj)}</p>` : ''}
   </section>` : ''}
-  ${F.backstage ? `<section>
+  ${(F.backstage || F.vfx) ? `<section>
     <h2 class="h2 label">${u.bsH}</h2>
-    <div class="watch">${videoBtn('bs', u.bs)}</div>
+    <div class="watch">${F.backstage ? videoBtn('bs', u.bs) : ''}${F.vfx ? videoBtn('vfx', u.vfx) : ''}</div>
     <div class="player" id="player-bs"></div>
   </section>` : ''}
   ${F.stills.length ? `<section>
@@ -76,10 +76,10 @@ function render(){
 
 function play(btn){
   const key = btn.dataset.v;
-  const isBs = key === 'bs';
-  const id = isBs ? F.backstage : F.videos[+key.slice(1)].vimeo;
+  const isBs = key === 'bs' || key === 'vfx';
+  const id = key === 'bs' ? F.backstage : key === 'vfx' ? F.vfx : F.videos[+key.slice(1)].vimeo;
   const p = $(isBs ? '#player-bs' : '#player');
-  $$(isBs ? '[data-v="bs"]' : '[data-v^="f"]').forEach(x => x.setAttribute('aria-pressed', x === btn));
+  $$(isBs ? '[data-v="bs"],[data-v="vfx"]' : '[data-v^="f"]').forEach(x => x.setAttribute('aria-pressed', x === btn));
   const src = /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`
                                : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
   p.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(F.title[lang])}"></iframe>`;
